@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>词光 · 英语学习</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="词光首页"><span class="brand-mark">L</span><span>词光<span class="brand-dot">.</span></span></a>
+      <div class="nav-label">学习空间</div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">◫</span>今日学习</button>
+        <button class="nav-item" data-view="words"><span class="nav-icon">▤</span>单词练习</button>
+        <button class="nav-item" data-view="groups"><span class="nav-icon">◎</span>我的小组</button>
+        <button class="nav-item" data-view="leaderboard"><span class="nav-icon">♧</span>学习排行</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card"><span class="spark">✳</span><p>每天一点点，<br><b>英语自然会进步。</b></p></div>
+        <button id="accountButton" class="account-button"><span class="avatar" id="avatarInitial">?</span><span class="account-copy"><b id="accountName">登录 / 注册</b><small id="accountHint">同步你的学习进度</small></span><span class="account-arrow">↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">L</span>词光<span class="brand-dot">.</span></div><div class="topbar-right"><span class="sync-status"><i></i><span id="syncText">本地预览</span></span><span class="streak-pill">✦ <b id="streakCount">0</b> 天连续学习</span></div></header>
+
+      <section id="view-home" class="view active-view">
+        <div class="welcome-row"><div><div class="eyebrow">MONDAY, YOUR NEXT CHAPTER</div><h1>你好，<span id="welcomeName">学习者</span><span class="wave">✳</span></h1><p class="lead">今天也给自己一点时间，慢慢积累就很好。</p></div><div class="date-chip"><span class="date-day" id="todayDay">30</span><span><b id="todayMonth">DEC</b><small>2026</small></span></div></div>
+        <div class="dashboard-grid">
+          <section class="panel lesson-panel"><div class="panel-heading"><div><span class="section-kicker">TODAY'S PRACTICE</span><h2>今日学习</h2></div><span class="level-tag">A2 · 初级</span></div>
+            <div class="progress-line"><div><span>今日目标</span><b><span id="doneCount">0</span> / 5 个词</b></div><div class="progress-track"><i id="dailyProgress"></i></div></div>
+            <div id="flashcard" class="flashcard"><div class="card-top"><span class="word-count" id="wordCount">WORD 01 / 12</span><button class="sound-button" id="speakButton" aria-label="播放发音">🔊</button></div><div class="word-center"><div class="word-emoji" id="wordEmoji">🌱</div><h3 id="wordText">discover</h3><span class="pronunciation" id="wordPronunciation">/dɪˈskʌvər/</span><p id="wordMeaning" class="word-meaning hidden">发现；找到</p></div><div class="example-box"><span>IN A SENTENCE</span><p id="wordExample">I want to discover new places.</p><small id="wordTranslation">我想去发现新的地方。</small></div><div class="card-actions"><button class="button button-quiet" id="knowButton">我认识</button><button class="button button-primary" id="nextButton">翻开释义 <span>→</span></button></div></div>
+            <div class="card-foot"><span>用例句记住单词</span><span><b id="reviewedCount">0</b> 已复习</span></div>
+          </section>
+          <div class="side-column"><section class="panel focus-panel"><div class="panel-heading"><div><span class="section-kicker">YOUR MOMENTUM</span><h2>本周节奏</h2></div><span class="week-icon">↗</span></div><div class="week-chart" id="weekChart"></div><div class="chart-legend"><span><i></i>学习分钟</span><b id="weekTotal">0 分钟</b></div></section>
+            <section class="quote-card"><span class="quote-mark">“</span><p>Small steps every day add up to big changes.</p><small>每天的小进步，汇聚成大改变。</small><span class="quote-sun">☼</span></section></div>
+        </div>
+        <section class="panel quick-quiz"><div class="quiz-intro"><span class="quiz-icon">✳</span><div><span class="section-kicker">A QUICK CHECK</span><h2>来做一道小测验</h2><p>选出下面这个词最接近的意思</p></div></div><div class="quiz-question"><span class="quiz-number">01</span><div><h3 id="quizWord">curious</h3><span id="quizPronunciation">/ˈkjʊriəs/</span></div><button id="quizSpeak" class="tiny-sound">🔊</button></div><div class="quiz-options" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div></section>
+      </section>
+
+      <section id="view-words" class="view"><div class="page-heading"><div><span class="eyebrow">BUILD YOUR VOCABULARY</span><h1>单词练习<span class="wave">✳</span></h1><p class="lead">跟着节奏学，每次记住一个就很棒。</p></div></div><div class="word-list panel"><div class="list-heading"><div><span class="section-kicker">WORD COLLECTION</span><h2>基础词汇</h2></div><span class="count-tag">12 WORDS</span></div><div id="wordList"></div></div></section>
+
+      <section id="view-groups" class="view"><div class="page-heading"><div><span class="eyebrow">LEARN BETTER TOGETHER</span><h1>我的小组<span class="wave">✳</span></h1><p class="lead">和朋友一起坚持，让每一天都多一点动力。</p></div></div><div class="group-grid"><section class="panel group-panel"><div class="list-heading"><div><span class="section-kicker">YOUR CLASSROOMS</span><h2>学习小组</h2></div><button class="button button-primary" id="createGroupButton">＋ 创建小组</button></div><div id="groupList" class="empty-state"><span class="empty-illustration">◉</span><h3>还没有加入小组</h3><p>创建一个小组，或输入朋友分享的邀请代码。</p></div><form id="joinGroupForm" class="join-form"><label for="inviteCode">加入小组</label><div><input id="inviteCode" placeholder="输入 6 位邀请代码" maxlength="6" autocomplete="off"><button class="button button-quiet" type="submit">加入</button></div></form></section><aside class="group-aside"><div class="panel tip-panel"><span class="tip-icon">✦</span><h3>一起学，更有趣</h3><p>创建小组后，把邀请代码分享给伙伴。你可以查看小组进度和每周排行。</p></div></aside></div></section>
+
+      <section id="view-leaderboard" class="view"><div class="page-heading"><div><span class="eyebrow">CELEBRATE THE EFFORT</span><h1>学习排行<span class="wave">✳</span></h1><p class="lead">每一分努力都值得被看见。</p></div><select id="leaderboardGroup" class="select-control"><option value="">选择小组</option></select></div><section class="panel leaderboard-panel"><div class="list-heading"><div><span class="section-kicker">THIS WEEK</span><h2>本周学习积分</h2></div><span class="level-tag">每周一更新</span></div><div id="leaderboardList" class="empty-state"><span class="empty-illustration">♧</span><h3>选择一个学习小组</h3><p>加入小组后，这里会显示伙伴们的学习排行。</p></div></section></section>
+    </main>
+  </div>
+
+  <dialog id="authDialog" class="modal"><form method="dialog" class="modal-close"><button aria-label="关闭">×</button></form><div class="modal-brand"><span class="brand-mark">L</span><span>词光</span></div><span class="section-kicker">YOUR LEARNING, IN SYNC</span><h2 id="authTitle">欢迎回来</h2><p class="modal-copy" id="authCopy">登录后在不同设备继续学习。</p><form id="authForm" class="auth-form"><label>邮箱<input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>密码<input id="passwordInput" type="password" autocomplete="current-password" minlength="8" placeholder="至少 8 位" required></label><label id="nameField" class="hidden">你的名字<input id="nameInput" type="text" autocomplete="name" placeholder="怎么称呼你？"></label><p class="form-error" id="authError" aria-live="polite"></p><button class="button button-primary full-button" id="authSubmit" type="submit">登录 <span>→</span></button></form><button class="text-button" id="authModeToggle">还没有账号？创建一个</button><div class="modal-divider"><span>或</span></div><button id="guestButton" class="button button-quiet full-button">先体验单人练习</button></dialog>
+  <dialog id="groupDialog" class="modal"><form method="dialog" class="modal-close"><button aria-label="关闭">×</button></form><div class="modal-brand"><span class="brand-mark">L</span><span>新学习小组</span></div><span class="section-kicker">MAKE IT A TEAM THING</span><h2>创建你的学习小组</h2><p class="modal-copy">你将成为小组老师，可以邀请伙伴并管理成员。</p><form id="createGroupForm" class="auth-form"><label>小组名称<input id="groupNameInput" maxlength="40" placeholder="例如：周三英语角" required></label><p class="form-error" id="groupError" aria-live="polite"></p><button class="button button-primary full-button" type="submit">创建小组 <span>→</span></button></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
