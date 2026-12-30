@@ -7,7 +7,7 @@
 直接打开 index.html 可以体验单人本地模式。云端账号和小组功能需要 Supabase。
 
 1. 在 supabase.com 创建项目。
-2. 在 Supabase SQL Editor 运行 supabase/schema.sql。
+2. 在 Supabase SQL Editor 运行仓库根目录的 schema.sql。
 3. 将 Project URL 和 anon/publishable key 填入 config.js（不要填 service_role key）。
 4. 在 Authentication → URL Configuration 配好 Site URL 和 Redirect URLs。邮箱确认开关请在 Authentication → Providers → Email 设定。
 5. 用静态托管发布 index.html、styles.css、app.js、config.js。
